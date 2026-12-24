@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOMOREBI — Đặt Lịch Café & Studio Chụp Ảnh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --primary: #1f3a30;
+      --accent: #c47d4e;
+      --text: #1c1f1d;
+      --muted: #66706b;
+      --border: #dfe4e0;
+      --success: #1e8e5a;
+      --warning: #d9822b;
+      --danger: #c0392b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    header {
+      background: var(--primary); color: #fff; padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-radius: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { font-size: 20px; letter-spacing: 1px; }
+    .tabs { display: flex; gap: 10px; }
+    .tab-btn {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3);
+      background: transparent; color: #fff; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 20px; margin-bottom: 16px; color: var(--primary); }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-submit {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .btn-submit:hover { background: var(--accent); }
+    .space-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .space-item h4 { font-size: 15px; margin-bottom: 4px; }
+    .space-item p { font-size: 13px; color: var(--muted); }
+    .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f2f4f2; color: var(--muted); font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+    .badge-wait { background: #fff3e0; color: var(--warning); }
+    .badge-ok { background: #e6f4ec; color: var(--success); }
+    .badge-cancel { background: #fdecea; color: var(--danger); }
+    .action-btn {
+      padding: 5px 10px; border: none; border-radius: 6px; font-size: 12px;
+      font-weight: 600; cursor: pointer; margin-right: 4px;
+    }
+    .btn-ok { background: var(--success); color: #fff; }
+    .btn-cancel { background: var(--warning); color: #fff; }
+    .btn-del { background: var(--danger); color: #fff; }
+    .hidden { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 14px; }
+    .stat-box span { font-size: 13px; color: var(--muted); }
+    .stat-box strong { display: block; font-size: 26px; color: var(--primary); margin-top: 4px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ KOMOREBI — Café & Photo Studio</h1>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('booking')">Đặt lịch ngay</button>
+        <button class="tab-btn" onclick="switchTab('admin')">Quản trị Admin</button>
+      </div>
+    </header>
+
+    <!-- Tab Khách hàng -->
+    <section id="tab-booking" class="grid">
+      <div class="card">
+        <h2>Đặt bàn & Giữ góc chụp</h2>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label>Họ và tên *</label>
+            <input type="text" id="customerName" required placeholder="VD: Trần Hải Nam" />
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label>Số điện thoại *</label>
+              <input type="tel" id="phone" required placeholder="09xx xxx xxx" />
+            </div>
+            <div class="form-group">
+              <label>Số người</label>
+              <input type="number" id="guests" min="1" max="20" value="2" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Chọn không gian</label>
+            <select id="space">
+              <option value="Góc Koi Nhật Bản">Góc Koi Nhật Bản (150k/giờ)</option>
+              <option value="Phòng Studio Phông Trắng">Phòng Studio Phông Trắng (250k/giờ)</option>
+              <option value="Sân vườn Lofi ngoài trời">Sân vườn Lofi ngoài trời (Miễn phí đặt bàn)</option>
+              <option value="Phòng họp / Làm việc nhóm">Phòng họp / Làm việc nhóm (120k/giờ)</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label>Ngày đến *</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="form-group">
+              <label>Giờ đến *</label>
+              <input type="time" id="time" required value="09:00" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ghi chú thêm (cosplay, đèn studio, máy ảnh...)</label>
+            <textarea id="note" rows="3" placeholder="VD: Cần chuẩn bị thêm hắt sáng hoặc ổ cắm..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Xác nhận gửi yêu cầu đặt lịch</button>
+        </form>
+        <p id="msg" style="margin-top:12px; font-weight:600; color:var(--success); text-align:center;"></p>
+      </div>
+
+      <div class="card">
+        <h2>Bảng giá các khu vực nổi bật</h2>
+        <div class="space-item">
+          <div><h4>Góc Koi Nhật Bản</h4><p>Ánh sáng nắng sáng đẹp nhất 8h–11h, hợp chụp Yukata/Kimono.</p></div>
+          <span class="price">150.000đ/h</span>
+        </div>
+        <div class="space-item">
+          <div><h4>Phòng Studio Phông Trắng</h4><p>Có sẵn 2 đèn softbox, phông cuộn trắng/xám/đen.</p></div>
+          <span class="price">250.000đ/h</span>
+        </div>
+        <div class="space-item">
+          <div><h4>Sân vườn Lofi ngoài trời</h4><p>Thoáng mát, nhạc instrumental nhẹ nhàng, nhiều cây xanh.</p></div>
+          <span class="price">Miễn phí</span>
+        </div>
+        <div class="space-item">
+          <div><h4>Phòng họp / Làm việc nhóm</h4><p>Điều hòa mát, TV trình chiếu, wifi tốc độ cao.</p></div>
+          <span class="price">120.000đ/h</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Quản trị Admin -->
+    <section id="tab-admin" class="hidden">
+      <div class="stats">
+        <div class="stat-box"><span>Tổng đơn đặt lịch</span><strong id="statTotal">0</strong></div>
+        <div class="stat-box"><span>Đang chờ duyệt</span><strong id="statWait">0</strong></div>
+        <div class="stat-box"><span>Đã duyệt</span><strong id="statOk">0</strong></div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <h2>Danh sách đặt lịch (Dữ liệu thực từ Server)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Khách hàng</th>
+              <th>Khu vực</th>
+              <th>Thời gian</th>
+              <th>Số người</th>
+              <th>Trạng thái</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('tab-booking').classList.toggle('hidden', tab !== 'booking');
+      document.getElementById('tab-admin').classList.toggle('hidden', tab !== 'admin');
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', (i === 0 && tab === 'booking') || (i === 1 && tab === 'admin'));
+      });
+      if (tab === 'admin') loadBookings();
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        customerName: document.getElementById('customerName').value,
+        phone: document.getElementById('phone').value,
+        space: document.getElementById('space').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        guests: document.getElementById('guests').value,
+        note: document.getElementById('note').value
+      };
+
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        document.getElementById('msg').textContent = 'Đặt lịch thành công! Bạn có thể sang tab Quản trị Admin để kiểm tra.';
+        e.target.reset();
+      } else {
+        const err = await res.json();
+        alert(err.error);
+      }
+    });
+
+    async function loadBookings() {
+      const res = await fetch('/api/bookings');
+      const data = await res.json();
+
+      document.getElementById('statTotal').textContent = data.length;
+      document.getElementById('statWait').textContent = data.filter(i => i.status === 'Chờ duyệt').length;
+      document.getElementById('statOk').textContent = data.filter(i => i.status === 'Đã duyệt').length;
+
+      document.getElementById('adminTable').innerHTML = data.map(b => {
+        const cls = b.status === 'Đã duyệt' ? 'badge-ok' : (b.status === 'Đã hủy' ? 'badge-cancel' : 'badge-wait');
+        return `
+          <tr>
+            <td><strong>${b.customerName}</strong><br><small>${b.phone}</small></td>
+            <td>${b.space}<br><small style="color:#666">${b.note || ''}</small></td>
+            <td>${b.date}<br>${b.time}</td>
+            <td>${b.guests}</td>
+            <td><span class="badge ${cls}">${b.status}</span></td>
+            <td>
+              <button class="action-btn btn-ok" onclick="updateStatus(${b.id}, 'Đã duyệt')">Duyệt</button>
+              <button class="action-btn btn-cancel" onclick="updateStatus(${b.id}, 'Đã hủy')">Hủy</button>
+              <button class="action-btn btn-del" onclick="deleteBooking(${b.id})">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateStatus(id, status) {
+      await fetch(`/api/bookings/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadBookings();
+    }
+
+    async function deleteBooking(id) {
+      await fetch(`/api/bookings/${id}`, { method: 'DELETE' });
+      loadBookings();
+    }
+  </script>
+</body>
+</html>

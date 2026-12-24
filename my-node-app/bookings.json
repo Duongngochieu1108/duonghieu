@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1798096043680,
+    "customerName": "hiếu",
+    "phone": "19000777777",
+    "space": "Phòng Studio Phông Trắng",
+    "date": "2026-02-11",
+    "time": "09:00",
+    "guests": 2,
+    "status": "Đã duyệt",
+    "note": ""
+  },
+  {
+    "id": 1700000001,
+    "customerName": "Nguyễn Minh Anh",
+    "phone": "0912345678",
+    "space": "Góc Koi Nhật Bản",
+    "date": "2026-12-26",
+    "time": "14:00",
+    "guests": 4,
+    "status": "Đã duyệt",
+    "note": "Chụp ảnh lookbook, cần ánh sáng tự nhiên"
+  }
+]
